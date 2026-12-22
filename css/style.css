@@ -1,0 +1,921 @@
+/* ==========================================================================
+   Invitación 39° Aniversario (Bodas de Ágata) — Enrique & María Esther
+   Estilo: Clásico-Romántico | Mobile-First estricto (max-width: 460px)
+   ========================================================================== */
+
+:root {
+  /* Paleta principal */
+  --bg-ivory: #FAF5EC;
+  --bg-ivory-soft: #FFFDF8;
+  --accent-wine: #6D2932;
+  --accent-wine-dark: #541E26;
+  --accent-gold: #C6A769;
+  --accent-gold-soft: rgba(198, 167, 105, 0.34);
+  --text-main: #3B2F2F;
+  --text-muted: #6E5B59;
+  --outer-backdrop: #2A171B;
+
+  /* Tipografía */
+  --font-script: "Great Vibes", "Cormorant Garamond", Georgia, cursive;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  /* Dimensiones */
+  --mobile-max-width: 460px;
+
+  /* Transiciones */
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Reset base y accesibilidad
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-ivory);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-serif);
+  color: var(--text-main);
+  background-color: var(--bg-ivory);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+/* En escritorio (> 480px), fondo exterior sobrio vino oscuro que enmarca la invitación */
+@media (min-width: 481px) {
+  html,
+  body {
+    background-color: var(--outer-backdrop);
+    background-image:
+      radial-gradient(circle at 50% 18%, rgba(109, 41, 50, 0.36) 0%, rgba(42, 23, 27, 0.96) 62%, #1D0F12 100%);
+    background-attachment: scroll;
+  }
+}
+
+/* ==========================================================================
+   Capa de fondo estático (position: fixed — 100% compatible con iOS Safari)
+   ========================================================================== */
+.static-bg {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--mobile-max-width);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--bg-ivory);
+}
+
+/* Halos sutiles de acuarela en dorado suave y burdeos */
+.static-bg__halos {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 78% 48% at 88% 8%, rgba(198, 167, 105, 0.17) 0%, rgba(198, 167, 105, 0) 68%),
+    radial-gradient(ellipse 72% 45% at 10% 38%, rgba(109, 41, 50, 0.065) 0%, rgba(109, 41, 50, 0) 70%),
+    radial-gradient(ellipse 80% 50% at 82% 78%, rgba(198, 167, 105, 0.14) 0%, rgba(198, 167, 105, 0) 72%),
+    radial-gradient(ellipse 75% 42% at 18% 94%, rgba(109, 41, 50, 0.085) 0%, rgba(109, 41, 50, 0) 68%);
+}
+
+/* Filete interior muy delicado que enmarca la lectura de forma estática */
+.static-bg__frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(198, 167, 105, 0.24);
+  border-radius: 4px;
+}
+
+.static-bg__frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(109, 41, 50, 0.06);
+  border-radius: 2px;
+}
+
+/* Vetas finas de ágata en SVG (extremadamente sutiles) */
+.static-bg__agate {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0.72;
+}
+
+.static-bg__agate--top {
+  top: 0;
+}
+
+.static-bg__agate--bottom {
+  bottom: 0;
+}
+
+/* ==========================================================================
+   Contenedor principal móvil (sin reacomodar columnas en escritorio)
+   ========================================================================== */
+.invitation-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--mobile-max-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (min-width: 481px) {
+  .invitation-shell {
+    box-shadow:
+      0 0 0 1px rgba(198, 167, 105, 0.18),
+      0 24px 70px rgba(0, 0, 0, 0.52),
+      0 6px 24px rgba(0, 0, 0, 0.34);
+  }
+}
+
+/* ==========================================================================
+   Secciones y efecto bidireccional de entrada/salida en scroll
+   ========================================================================== */
+.section {
+  position: relative;
+  padding: 64px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Estado animado solo cuando JS está activo (progressive enhancement) */
+.js-reveal-ready .reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.9s var(--ease-elegant),
+    transform 0.9s var(--ease-elegant);
+  will-change: opacity, transform;
+}
+
+.js-reveal-ready .reveal-section.is-above {
+  transform: translateY(-16px);
+}
+
+.js-reveal-ready .reveal-section.is-below {
+  transform: translateY(22px);
+}
+
+.js-reveal-ready .reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Tipografía común de secciones
+   ========================================================================== */
+.eyebrow {
+  margin: 0 0 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-wine);
+}
+
+.eyebrow__dot {
+  color: var(--accent-gold);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.section-crest {
+  width: 112px;
+  height: auto;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.55rem, 11vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--accent-wine);
+  letter-spacing: 0.01em;
+}
+
+.section-subtitle {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   1. PORTADA
+   ========================================================================== */
+.section-portada {
+  min-height: 100vh;
+  min-height: 100dvh;
+  justify-content: center;
+  padding: 36px 26px 28px;
+}
+
+.portada-arch {
+  position: relative;
+  width: min(100%, 312px);
+  padding: 9px;
+  border-radius: 170px 170px 14px 14px;
+  border: 1px solid rgba(198, 167, 105, 0.58);
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.72) 0%, rgba(250, 245, 236, 0.08) 100%);
+  box-shadow: 0 14px 36px rgba(109, 41, 50, 0.09);
+}
+
+.portada-arch__inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 162px 162px 8px 8px;
+  aspect-ratio: 800 / 1050;
+  background-color: #EFE5D5;
+}
+
+.portada-arch__inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Desvanecido suave inferior de la foto hacia el crema del fondo */
+.portada-arch__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 245, 236, 0) 64%,
+    rgba(250, 245, 236, 0.42) 84%,
+    rgba(250, 245, 236, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+/* Título principal con "&" como marca de agua centrada detrás de los nombres */
+.hero-names {
+  position: relative;
+  isolation: isolate;
+  margin: 18px 0 14px;
+  padding: 0.14em 0.14em;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12em;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(2.45rem, 10.4vw, 3.25rem);
+  font-weight: 400;
+  color: var(--accent-wine);
+  text-shadow: 0 1px 0 rgba(255, 253, 248, 0.78);
+  overflow: visible;
+}
+
+.hero-names__line {
+  position: relative;
+  z-index: 1;
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-names__line--first {
+  font-size: 1.04em;
+  line-height: 1.18;
+}
+
+.hero-names__line--second {
+  font-size: 1em;
+  line-height: 1.2;
+}
+
+.hero-names__amp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  color: var(--accent-gold);
+  opacity: 0.2;
+  font-size: clamp(5.2rem, 22vw, 7rem);
+  line-height: 1;
+  /* Alternativa opcional si el "&" caligráfico luce cargado al agrandarse:
+     font-family: 'Cormorant Garamond', serif;
+     font-style: italic; */
+}
+
+.hairline-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 188px;
+  margin: 4px 0 12px;
+}
+
+.hairline-ornament__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(198, 167, 105, 0) 0%, rgba(198, 167, 105, 0.85) 50%, rgba(198, 167, 105, 0) 100%);
+}
+
+.hairline-ornament__gem {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.portada-date {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--text-main);
+}
+
+.portada-date__sep {
+  color: var(--accent-gold);
+  letter-spacing: 0;
+  margin: 0 2px;
+}
+
+/* Indicador sutil "Desliza" */
+.scroll-cue {
+  margin-top: 26px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+  color: var(--accent-wine);
+  outline: none;
+}
+
+.scroll-cue__label {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.scroll-cue__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-gold);
+  animation: gentleBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   2. CUENTA REGRESIVA
+   ========================================================================== */
+.section-countdown {
+  padding-top: 56px;
+  padding-bottom: 58px;
+}
+
+.countdown-grid {
+  width: 100%;
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.countdown-item {
+  padding: 16px 6px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(198, 167, 105, 0.42);
+  background: rgba(255, 253, 248, 0.72);
+  box-shadow:
+    0 8px 22px rgba(109, 41, 50, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.countdown-item__value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 7.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-wine);
+}
+
+.countdown-item__label {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.countdown-finished {
+  width: 100%;
+  margin-top: 24px;
+  padding: 20px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(198, 167, 105, 0.52);
+  background: rgba(255, 253, 248, 0.82);
+}
+
+.countdown-finished__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.24rem;
+  color: var(--accent-wine);
+  line-height: 1.45;
+}
+
+.countdown-caption {
+  margin: 22px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   3. POLAROID CON TEXTO
+   ========================================================================== */
+.section-polaroid {
+  padding-top: 46px;
+  padding-bottom: 58px;
+}
+
+.polaroid {
+  margin: 0;
+  width: min(100%, 296px);
+}
+
+.polaroid__frame {
+  padding: 14px 14px 20px;
+  background-color: var(--bg-ivory-soft);
+  border: 1px solid rgba(198, 167, 105, 0.28);
+  border-radius: 3px;
+  transform: rotate(-2deg);
+  box-shadow:
+    0 16px 36px rgba(59, 47, 47, 0.13),
+    0 4px 12px rgba(109, 41, 50, 0.07);
+  transition: transform 0.6s var(--ease-elegant);
+}
+
+.polaroid__photo {
+  overflow: hidden;
+  aspect-ratio: 800 / 900;
+  background-color: #EFE5D5;
+  border: 1px solid rgba(59, 47, 47, 0.06);
+}
+
+.polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.polaroid__caption {
+  margin-top: 16px;
+  padding-bottom: 6px;
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  line-height: 1.15;
+  color: var(--accent-wine);
+}
+
+.polaroid-message {
+  margin: 34px 0 0;
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.14rem;
+  font-weight: 400;
+  line-height: 1.72;
+  text-wrap: pretty;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   4. UBICACIÓN
+   ========================================================================== */
+.section-location {
+  padding-top: 48px;
+  padding-bottom: 58px;
+}
+
+.location-icon {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 167, 105, 0.55);
+  background: rgba(255, 253, 248, 0.78);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(109, 41, 50, 0.06);
+}
+
+.location-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.location-card {
+  width: 100%;
+  margin-top: 22px;
+  padding: 28px 22px 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(198, 167, 105, 0.44);
+  background: rgba(255, 253, 248, 0.78);
+  box-shadow:
+    0 12px 30px rgba(109, 41, 50, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.location-time__eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.location-time__value {
+  margin: 6px 0 2px;
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--accent-wine);
+  letter-spacing: 0.04em;
+}
+
+.location-time__date {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  color: var(--text-muted);
+}
+
+.location-divider {
+  width: 72px;
+  height: 1px;
+  margin: 20px auto;
+  background: linear-gradient(90deg, rgba(198, 167, 105, 0) 0%, var(--accent-gold) 50%, rgba(198, 167, 105, 0) 100%);
+}
+
+.location-address {
+  margin: 0;
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.location-address__place {
+  font-weight: 600;
+  color: var(--accent-wine);
+  letter-spacing: 0.02em;
+}
+
+.btn-maps {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-gold);
+  background: linear-gradient(135deg, var(--accent-wine) 0%, var(--accent-wine-dark) 100%);
+  color: var(--bg-ivory-soft);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(109, 41, 50, 0.24);
+  transition:
+    transform 0.28s var(--ease-elegant),
+    box-shadow 0.28s var(--ease-elegant),
+    background-color 0.28s ease;
+}
+
+.btn-maps:hover,
+.btn-maps:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(109, 41, 50, 0.32);
+  outline: 2px solid rgba(198, 167, 105, 0.65);
+  outline-offset: 3px;
+}
+
+.btn-maps:active {
+  transform: translateY(0);
+}
+
+.btn-maps__icon {
+  width: 15px;
+  height: 15px;
+  color: var(--accent-gold);
+}
+
+/* ==========================================================================
+   5. FRASE DE DESPEDIDA
+   ========================================================================== */
+.section-farewell {
+  padding-top: 44px;
+  padding-bottom: 92px;
+}
+
+.farewell-ornament {
+  width: 168px;
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.farewell-quote {
+  margin: 0;
+  max-width: 32ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--text-main);
+}
+
+.farewell-signature {
+  margin-top: 30px;
+}
+
+.farewell-signature__lead {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.farewell-signature__names {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.15rem, 9.2vw, 2.85rem);
+  line-height: 1.22;
+  white-space: nowrap;
+  color: var(--accent-wine);
+}
+
+.farewell-date {
+  margin: 22px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+/* ==========================================================================
+   Botón flotante discreto de música (siempre dentro del límite de 460px)
+   ========================================================================== */
+.music-control-shell {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--mobile-max-width);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.music-btn {
+  position: absolute;
+  right: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 167, 105, 0.72);
+  background: rgba(109, 41, 50, 0.84);
+  color: #FAF5EC;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(42, 23, 27, 0.28);
+  transition:
+    transform 0.25s var(--ease-elegant),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.music-btn:hover,
+.music-btn:focus-visible {
+  background: rgba(109, 41, 50, 0.96);
+  transform: scale(1.05);
+  outline: 2px solid rgba(198, 167, 105, 0.75);
+  outline-offset: 2px;
+}
+
+.music-btn:active {
+  transform: scale(0.96);
+}
+
+.music-btn__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-gold);
+}
+
+.music-btn__icon--pause {
+  display: none;
+}
+
+.music-btn.is-playing .music-btn__icon--play {
+  display: none;
+}
+
+.music-btn.is-playing .music-btn__icon--pause {
+  display: block;
+}
+
+/* Pulso dorado suave cuando la música está sonando */
+.music-btn.is-playing::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 167, 105, 0.65);
+  animation: musicPulse 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes musicPulse {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+/* Aviso discreto cuando aún no existe el archivo musica.mp3 */
+.music-toast {
+  position: absolute;
+  right: 70px;
+  bottom: max(24px, env(safe-area-inset-bottom, 24px));
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 167, 105, 0.45);
+  background: rgba(42, 23, 27, 0.88);
+  color: #FAF5EC;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.music-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Ajustes finos para celulares pequeños
+   ========================================================================== */
+@media (max-width: 360px) {
+  .section {
+    padding: 52px 20px;
+  }
+
+  .section-portada {
+    padding: 28px 20px 24px;
+  }
+
+  .countdown-grid {
+    gap: 7px;
+  }
+
+  .countdown-item {
+    padding: 13px 4px 11px;
+  }
+}
+
+/* ==========================================================================
+   Accesibilidad: respetar prefers-reduced-motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-reveal-ready .reveal-section,
+  .js-reveal-ready .reveal-section.is-above,
+  .js-reveal-ready .reveal-section.is-below,
+  .js-reveal-ready .reveal-section.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-cue__icon,
+  .music-btn.is-playing::before {
+    animation: none;
+  }
+
+  .btn-maps,
+  .music-btn,
+  .music-toast {
+    transition: none;
+  }
+}
